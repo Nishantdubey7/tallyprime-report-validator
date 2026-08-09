@@ -1,0 +1,91 @@
+@baseUrl = http://localhost:3000
+@company = Venkateshwara Traders
+
+### 1. Health Check
+
+GET {{baseUrl}}/api/health
+
+### 2. Sync Profit & Loss + Balance Sheet — June 2026
+
+POST {{baseUrl}}/api/tally/sync
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"fromDate": "2026-06-01",
+"toDate": "2026-06-30",
+"reportTypes": [
+"Profit and Loss",
+"Balance Sheet"
+]
+}
+
+### 3. Validate Profit & Loss — June 2026
+
+POST {{baseUrl}}/api/tally/validate
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"fromDate": "2026-06-01",
+"toDate": "2026-06-30",
+"reportType": "Profit and Loss"
+}
+
+### 4. Validate Balance Sheet — June 2026
+
+POST {{baseUrl}}/api/tally/validate
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"fromDate": "2026-06-01",
+"toDate": "2026-06-30",
+"reportType": "Balance Sheet"
+}
+
+### 5. View Stored Reports
+
+GET {{baseUrl}}/api/tally/reports
+
+### 6. Sync This Month
+
+POST {{baseUrl}}/api/tally/sync
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"period": "this_month",
+"reportTypes": [
+"Profit and Loss",
+"Balance Sheet"
+]
+}
+
+### 7. Sync Last Month
+
+POST {{baseUrl}}/api/tally/sync
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"period": "last_month",
+"reportTypes": [
+"Profit and Loss",
+"Balance Sheet"
+]
+}
+
+### 8. Sync Two Months Ago
+
+POST {{baseUrl}}/api/tally/sync
+Content-Type: application/json
+
+{
+"company": "{{company}}",
+"period": "two_months_ago",
+"reportTypes": [
+"Profit and Loss",
+"Balance Sheet"
+]
+}
