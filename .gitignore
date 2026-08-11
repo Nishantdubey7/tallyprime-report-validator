@@ -1,0 +1,19 @@
+node_modules/
+frontend/node_modules/
+
+.env
+frontend/.env
+
+npm-debug.log*
+dist/
+frontend/dist/
+coverage/
+
+*.db
+
+# TypeScript build cache
+tsconfig.tsbuildinfo
+
+# Local Tally XML response files
+tally-*-response.xml
+tally-pl-response-stock-only.xml
